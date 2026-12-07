@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPK SMAN 17 BEKASI — Majelis Permusyawaratan Kelas</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Typography: Fraunces (Display Serif) & Plus Jakarta Sans (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#F8F6F2',
+            parchment: '#EFECE6',
+            obsidian: '#141413',
+            charcoal: '#2C2B28',
+            muted: '#66635C',
+            saffron: '#C98A2E',
+            saffronLight: '#E5B469',
+            terracotta: '#7A2E26',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-alabaster: #F8F6F2;
+      --ink-obsidian: #141413;
+      --accent-saffron: #C98A2E;
+      --accent-terracotta: #7A2E26;
+      --hairline: rgba(20, 20, 19, 0.12);
+    }
+
+    body {
+      background-color: var(--bg-alabaster);
+      color: var(--ink-obsidian);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+    }
+
+    /* Hairline editorial borders & subtle elevation */
+    .editorial-hairline {
+      border-color: rgba(20, 20, 19, 0.12);
+    }
+
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 19, 0.12);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 30px -12px rgba(20, 20, 19, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
+    }
+
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -16px rgba(20, 20, 19, 0.11);
+      border-color: rgba(201, 138, 46, 0.45);
+    }
+
+    /* Gentle floating motion on visual cards */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-gentle-float {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    /* Continuous horizontal marquee */
+    .marquee-band {
+      overflow: hidden;
+      user-select: none;
+    }
+    .marquee-inner {
+      display: flex;
+      width: max-content;
+      animation: marqueeStream 32s linear infinite;
+    }
+    .marquee-band:hover .marquee-inner {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeStream {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F6F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(20, 20, 19, 0.22);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C98A2E;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C98A2E]/25 selection:text-[#141413]">
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] bg-transparent z-50 pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#C98A2E] via-[#7A2E26] to-[#C98A2E] transition-[width] duration-75"></div>
+  </div>
+
+  <!-- =========================================================================
+       PUBLIC VIEW: EDITORIAL PORTAL FOR MPK SMAN 17 BEKASI
+  ========================================================================== -->
+  <div id="public-view">
+
+    <!-- STICKY EDITORIAL HEADER -->
+    <header id="site-header" class="sticky top-0 z-40 bg-[#F8F6F2]/88 backdrop-blur-md border-b border-[#141413]/10 transition-shadow duration-300">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+
+        <!-- Brand Identity: Dual Emblems + Editorial Wordmark -->
+        <a href="#beranda" class="flex items-center gap-3 group shrink-0">
+          <div id="hdr-logo-1" class="w-10 h-10 rounded-full border border-[#141413]/15 bg-white overflow-hidden flex items-center justify-center shadow-xs">
+            <!-- Logo 1 rendered via JS -->
+          </div>
+          <div id="hdr-logo-2" class="w-10 h-10 rounded-full border border-[#C98A2E]/40 bg-[#EFECE6] overflow-hidden flex items-center justify-center shadow-xs">
+            <!-- Logo 2 rendered via JS -->
+          </div>
+          <div class="leading-tight">
+            <span class="block font-editorial font-bold text-base sm:text-lg tracking-tight text-[#141413] group-hover:text-[#7A2E26] transition-colors">
+              MPK SMAN 17
+            </span>
+            <span class="block text-[11px] font-semibold tracking-wider uppercase text-[#66635C]">
+              Kota Bekasi
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#2C2B28]">
+          <a href="#tentang" class="hover:text-[#141413] transition-colors py-1">Tentang</a>
+          <a href="#pilar" class="hover:text-[#141413] transition-colors py-1">Pilar &amp; Proker</a>
+          <a href="#portal" class="hover:text-[#141413] transition-colors py-1">Portal</a>
+          <a href="#aspirasi" class="hover:text-[#141413] transition-colors py-1">Kotak Aspirasi</a>
+        </nav>
+
+        <!-- Right Actions: Instagram + Admin Login Button -->
+        <div class="flex items-center gap-2.5">
+          <a id="hdr-ig-link" href="https://instagram.com/mpksman17bks" target="_blank" rel="noopener"
+            class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#141413]/15 bg-white hover:border-[#C98A2E] text-xs font-semibold text-[#141413] transition-all">
+            <svg class="w-3.5 h-3.5 text-[#7A2E26]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            <span id="hdr-ig-text">@mpksman17bks</span>
+          </a>
+
+          <button type="button" onclick="handleAdminAccess()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141413] hover:bg-[#2C2B28] text-[#F8F6F2] text-xs font-semibold tracking-wide transition-all cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-[#E5B469]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <span id="hdr-admin-label">Admin</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Buka navigasi"
+            class="md:hidden w-10 h-10 rounded-full border border-[#141413]/15 bg-white flex items-center justify-center text-[#141413]">
+            <svg id="mobile-menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobile-nav-drawer" class="hidden md:hidden bg-[#F8F6F2] border-t border-[#141413]/10 px-5 py-4 space-y-2.5">
+        <a href="#tentang" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-[#141413] hover:text-[#7A2E26]">Tentang MPK</a>
+        <a href="#pilar" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-[#141413] hover:text-[#7A2E26]">Pilar &amp; Program Kerja</a>
+        <a href="#portal" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-[#141413] hover:text-[#7A2E26]">Portal Tautan</a>
+        <a href="#aspirasi" onclick="closeMobileMenu()" class="block py-2 text-sm font-semibold text-[#141413] hover:text-[#7A2E26]">Kotak Aspirasi</a>
+        <div class="pt-2 border-t border-[#141413]/10 flex items-center justify-between">
+          <a id="mob-ig-link" href="https://instagram.com/mpksman17bks" target="_blank" rel="noopener" class="text-xs font-semibold text-[#7A2E26] hover:underline">
+            Instagram @mpksman17bks ↗
+          </a>
+          <button type="button" onclick="closeMobileMenu(); handleAdminAccess();" class="text-xs font-semibold text-[#141413] underline">
+            Masuk Admin
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         1. HERO SECTION: EDITORIAL IDENTITY & QUICK ACTIONS
+    ======================================================================== -->
+    <section id="beranda" class="relative pt-10 sm:pt-16 pb-16 sm:pb-24 overflow-hidden">
+      <!-- Subtle warm ambient glow -->
+      <div class="absolute -top-28 right-0 w-[420px] h-[420px] rounded-full bg-[#C98A2E]/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 -left-24 w-[340px] h-[340px] rounded-full bg-[#7A2E26]/8 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Editorial Headline, Summary, Actions & Key Figures -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#141413]/12 shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-[#C98A2E]"></span>
+              <span id="hero-periode-badge" class="text-xs font-semibold tracking-wider uppercase text-[#2C2B28]">
+                Periode Kepengurusan 2026/2027
+              </span>
+            </div>
+
+            <p id="hero-kicker" class="hero-stagger text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#7A2E26]">
+              Majelis Permusyawaratan Kelas • SMAN 17 Kota Bekasi
+            </p>
+
+            <h1 class="hero-stagger font-editorial font-bold text-4xl sm:text-6xl lg:text-[3.75rem] leading-[1.08] tracking-tight text-[#141413]">
+              <span id="hero-headline-main">Suara Siswa,</span>
+              <span id="hero-headline-italic" class="block italic font-normal text-[#7A2E26] mt-1">
+                Kedaulatan Bersama.
+              </span>
+            </h1>
+
+            <p id="hero-lead" class="hero-stagger text-base sm:text-lg text-[#4A4843] leading-relaxed max-w-xl">
+              Ruang musyawarah, penyaluran aspirasi, legislasi kesiswaan, serta pengawalan program kerja yang transparan dan berintegritas di lingkungan SMAN 17 Kota Bekasi.
+            </p>
+
+            <!-- Primary & Secondary Action Buttons -->
+            <div class="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#aspirasi"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#141413] hover:bg-[#7A2E26] text-[#F8F6F2] text-sm font-semibold transition-all duration-300 shadow-sm">
+                <span>Sampaikan Aspirasi</span>
+                <span aria-hidden="true">→</span>
+              </a>
+
+              <a href="#pilar"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#EFECE6] border border-[#141413]/15 text-[#141413] text-sm font-semibold transition-all">
+                <span>Pelajari Peran MPK</span>
+              </a>
+            </div>
+
+            <!-- Editorial Metrics Strip -->
+            <div class="hero-stagger grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-[#141413]/10 max-w-lg">
+              <div>
+                <div id="hero-stat1-val" class="font-editorial font-bold text-2xl sm:text-3xl text-[#141413]">4 Pilar</div>
+                <div id="hero-stat1-lbl" class="text-xs text-[#66635C] font-medium mt-0.5">Fungsi utama MPK</div>
+              </div>
+              <div>
+                <div id="hero-stat2-val" class="font-editorial font-bold text-2xl sm:text-3xl text-[#C98A2E]">Terbuka</div>
+                <div id="hero-stat2-lbl" class="text-xs text-[#66635C] font-medium mt-0.5">Kanal aspirasi siswa</div>
+              </div>
+              <div>
+                <div id="hero-stat3-val" class="font-editorial font-bold text-2xl sm:text-3xl text-[#7A2E26]">SMAN 17</div>
+                <div id="hero-stat3-lbl" class="text-xs text-[#66635C] font-medium mt-0.5">Kota Bekasi</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Floating Editorial Visual Showcase -->
+          <div class="lg:col-span-5 hero-stagger">
+            <div class="relative max-w-md mx-auto animate-gentle-float">
+              <div class="editorial-card p-4 sm:p-5 bg-white">
+                <div class="rounded-2xl overflow-hidden bg-[#EFECE6] aspect-[4/4.3] border border-[#141413]/8 relative">
+                  <div id="hero-visual-container" class="w-full h-full flex items-center justify-center">
+                    <!-- Rendered via JS -->
+                  </div>
+                </div>
+
+                <!-- Caption Strip Below Visual -->
+                <div class="pt-4 pb-1 px-1 flex items-center justify-between gap-3">
+                  <div>
+                    <p id="hero-visual-caption" class="font-editorial font-semibold text-base text-[#141413]">
+                      Forum Musyawarah &amp; Aspirasi
+                    </p>
+                    <p id="hero-visual-subcaption" class="text-xs text-[#66635C]">
+                      Menjembatani gagasan kelas ke kebijakan sekolah
+                    </p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-[#C98A2E]/15 text-[#8F5E16] text-[11px] font-semibold shrink-0">
+                    Resmi
+                  </span>
+                </div>
+              </div>
+
+              <!-- Subtle Floating Accent Note -->
+              <div class="hidden sm:flex items-center gap-2.5 absolute -bottom-4 -left-4 bg-[#141413] text-[#F8F6F2] px-4 py-2.5 rounded-2xl shadow-lg border border-white/10">
+                <span class="w-2 h-2 rounded-full bg-[#E5B469]"></span>
+                <span id="hero-floating-note" class="text-xs font-medium">Setiap suara layak didengar</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. CONTINUOUS HORIZONTAL MARQUEE: MPK VALUES & PILLARS
+    ======================================================================== -->
+    <div class="marquee-band bg-[#141413] text-[#F8F6F2] py-3.5 border-y border-[#141413]">
+      <div id="marquee-stream" class="marquee-inner items-center gap-8 text-xs sm:text-sm font-medium tracking-[0.14em] uppercase">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         3. ABOUT MPK & ORGANIZATIONAL ROLES SECTION
+    ======================================================================== -->
+    <section id="tentang" class="py-20 sm:py-28 border-b border-[#141413]/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+          <!-- Left: Editorial Photo / Feature Frame -->
+          <div class="lg:col-span-6 reveal-section">
+            <div class="editorial-card p-3.5 bg-white">
+              <div class="rounded-xl overflow-hidden bg-[#EFECE6] aspect-[16/11] border border-[#141413]/8">
+                <div id="tentang-visual-container" class="w-full h-full flex items-center justify-center">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+              <div class="px-2 pt-3.5 pb-1 flex items-center justify-between text-xs text-[#66635C]">
+                <span id="tentang-photo-caption" class="font-medium text-[#2C2B28]">Dokumentasi Kegiatan &amp; Musyawarah MPK</span>
+                <span class="font-semibold text-[#7A2E26]">SMAN 17 Bekasi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: About Narrative & Core Organizational Roles -->
+          <div class="lg:col-span-6 space-y-5 reveal-section">
+            <span id="tentang-eyebrow" class="inline-block text-xs font-bold tracking-[0.16em] uppercase text-[#C98A2E]">
+              Tentang Organisasi
+            </span>
+
+            <h2 id="tentang-heading" class="font-editorial font-bold text-3xl sm:text-5xl text-[#141413] leading-[1.12]">
+              Mengenal Majelis Permusyawaratan Kelas
+            </h2>
+
+            <p id="tentang-body" class="text-base text-[#4A4843] leading-relaxed">
+              MPK SMAN 17 Kota Bekasi merupakan lembaga legislatif kesiswaan yang menghimpun aspirasi dari setiap perwakilan kelas, menyusun serta mengawal aturan dasar organisasi, menyeleksi kepengurusan OSIS, dan mengevaluasi pelaksanaan program kerja agar selaras dengan kebutuhan warga sekolah.
+            </p>
+
+            <!-- Vision & Mission Summary Box -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white border border-[#141413]/12">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#7A2E26] mb-1">Visi Utama</p>
+                <p id="tentang-visi" class="text-sm text-[#2C2B28] leading-relaxed font-medium">
+                  Mewujudkan MPK yang aspiratif, transparan, dan berintegritas sebagai penggerak demokrasi pelajar SMAN 17 Bekasi.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-[#141413]/12">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#C98A2E] mb-1">Komitmen Peran</p>
+                <p id="tentang-komitmen" class="text-sm text-[#2C2B28] leading-relaxed font-medium">
+                  Menjaga keseimbangan antara kebebasan berpendapat siswa, tata kelola organisasi, dan keharmonisan sekolah.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. PILLARS / VISION-MISSION & WORK PROGRAMS SECTION (Dynamic Columns)
+    ======================================================================== -->
+    <section id="pilar" class="py-20 sm:py-28 bg-[#EFECE6]/55 border-b border-[#141413]/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-section">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block text-xs font-bold tracking-[0.16em] uppercase text-[#7A2E26]">
+              Pilar Kerja &amp; Program
+            </span>
+            <h2 id="pilar-section-title" class="font-editorial font-bold text-3xl sm:text-5xl text-[#141413] leading-[1.12]">
+              Fungsi Pokok &amp; Fokus Gerak
+            </h2>
+          </div>
+          <p id="pilar-section-sub" class="text-sm sm:text-base text-[#59564F] max-w-md leading-relaxed">
+            Setiap pilar dirancang untuk memastikan aspirasi siswa dikelola secara terstruktur dan program kerja berjalan tepat sasaran.
+          </p>
+        </div>
+
+        <!-- Dynamic Pillars / Work Program Cards -->
+        <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. QUICK LINKS / PORTAL TAUTAN SECTION (Dynamic Columns)
+    ======================================================================== -->
+    <section id="portal" class="py-20 sm:py-24 border-b border-[#141413]/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-10 reveal-section space-y-2">
+          <span class="inline-block text-xs font-bold tracking-[0.16em] uppercase text-[#C98A2E]">
+            Jejaring Digital
+          </span>
+          <h2 id="portal-section-title" class="font-editorial font-bold text-3xl sm:text-4xl text-[#141413]">
+            Portal &amp; Tautan Resmi
+          </h2>
+          <p id="portal-section-sub" class="text-sm sm:text-base text-[#59564F]">
+            Akses kanal informasi, dokumentasi kegiatan, serta rubrik khusus kesiswaan MPK SMAN 17 Kota Bekasi.
+          </p>
+        </div>
+
+        <div id="portals-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. KOTAK ASPIRASI SISWA: FORM + LIVE FEED & STATUS TRACKER
+    ======================================================================== -->
+    <section id="aspirasi" class="py-20 sm:py-28 bg-[#141413] text-[#F8F6F2]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left 5 Cols: Aspirasi Submission Form -->
+          <div class="lg:col-span-5 space-y-6 reveal-section">
+            <div class="space-y-2.5">
+              <span class="inline-block text-xs font-bold tracking-[0.16em] uppercase text-[#E5B469]">
+                Kanal Partisipasi Siswa
+              </span>
+              <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-white leading-tight">
+                Kotak Aspirasi
+              </h2>
+              <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+                Sampaikan gagasan, evaluasi fasilitas, atau masukan kebijakan sekolah. Aspirasi Anda akan direkap dan dibahas dalam forum musyawarah MPK.
+              </p>
+            </div>
+
+            <form id="aspirasi-submit-form" onsubmit="handleAspirasiSubmit(event)"
+              class="bg-[#1D1C1A] border border-white/12 rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl">
+
+              <!-- Anonymous Toggle -->
+              <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                <label for="asp-anon-toggle" class="text-xs font-semibold text-neutral-200 cursor-pointer">
+                  Kirim sebagai Anonim
+                </label>
+                <input type="checkbox" id="asp-anon-toggle" onchange="toggleAnonMode()"
+                  class="w-4 h-4 accent-[#C98A2E] rounded cursor-pointer" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
+                    Nama Lengkap
+                  </label>
+                  <input type="text" id="asp-nama" placeholder="Contoh: Raka Pratama"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#141413] border border-white/15 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#E5B469]" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
+                    Kelas
+                  </label>
+                  <input type="text" id="asp-kelas" placeholder="Contoh: XI MIPA 3"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#141413] border border-white/15 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#E5B469]" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
+                  Kategori Aspirasi
+                </label>
+                <select id="asp-kategori"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#141413] border border-white/15 text-sm text-white focus:outline-none focus:border-[#E5B469]">
+                  <option value="Fasilitas Sekolah">Fasilitas Sekolah</option>
+                  <option value="Kegiatan & Ekstrakurikuler">Kegiatan &amp; Ekstrakurikuler</option>
+                  <option value="Kebijakan & Tata Tertib">Kebijakan &amp; Tata Tertib</option>
+                  <option value="Akademik & Lingkungan Belajar">Akademik &amp; Lingkungan Belajar</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
+                  Isi Aspirasi / Masukan
+                </label>
+                <textarea id="asp-pesan" rows="4" required placeholder="Tuliskan aspirasi Anda secara jelas dan konstruktif..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#141413] border border-white/15 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#E5B469]"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full py-3.5 px-5 rounded-full bg-[#C98A2E] hover:bg-[#DDA042] text-[#141413] font-bold text-sm transition-all cursor-pointer">
+                Kirim Aspirasi Sekarang
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 7 Cols: Live Aspirasi Feed & Filter by Status -->
+          <div class="lg:col-span-7 space-y-5 reveal-section">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/12">
+              <div>
+                <h3 class="font-editorial font-semibold text-xl sm:text-2xl text-white">
+                  Rekap &amp; Status Tindak Lanjut
+                </h3>
+                <p id="asp-summary-count" class="text-xs text-neutral-400 mt-0.5">
+                  Memuat daftar aspirasi...
+                </p>
+              </div>
+
+              <!-- Filter Pills -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="setAspFilter('Semua')" data-filter="Semua"
+                  class="asp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#C98A2E] text-[#141413] cursor-pointer">
+                  Semua
+                </button>
+                <button type="button" onclick="setAspFilter('Menunggu')" data-filter="Menunggu"
+                  class="asp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/8 hover:bg-white/15 text-neutral-200 cursor-pointer">
+                  Menunggu
+                </button>
+                <button type="button" onclick="setAspFilter('Diproses')" data-filter="Diproses"
+                  class="asp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/8 hover:bg-white/15 text-neutral-200 cursor-pointer">
+                  Diproses
+                </button>
+                <button type="button" onclick="setAspFilter('Ditindaklanjuti')" data-filter="Ditindaklanjuti"
+                  class="asp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/8 hover:bg-white/15 text-neutral-200 cursor-pointer">
+                  Ditindaklanjuti
+                </button>
+              </div>
+            </div>
+
+            <div id="aspirasi-live-feed" class="space-y-3.5 max-h-[560px] overflow-y-auto pr-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. EDITORIAL FOOTER
+    ======================================================================== -->
+    <footer class="bg-[#111110] text-neutral-300 border-t border-white/10 pt-14 pb-10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+          <div class="md:col-span-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <div id="ftr-logo-1" class="w-10 h-10 rounded-full bg-white p-0.5 overflow-hidden flex items-center justify-center"></div>
+              <div id="ftr-logo-2" class="w-10 h-10 rounded-full bg-[#EFECE6] p-0.5 overflow-hidden flex items-center justify-center"></div>
+              <div>
+                <p id="ftr-school-name" class="font-editorial font-bold text-lg text-white">SMA Negeri 17 Kota Bekasi</p>
+                <p class="text-xs text-neutral-400">Majelis Permusyawaratan Kelas (MPK)</p>
+              </div>
+            </div>
+            <p id="ftr-school-address" class="text-sm text-neutral-400 leading-relaxed max-w-md">
+              Jl. H. Ilyas No. 17, Jaka Mulya, Kecamatan Bekasi Selatan, Kota Bekasi, Jawa Barat.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 space-y-2.5">
+            <p class="text-xs font-bold uppercase tracking-widest text-[#E5B469]">Navigasi</p>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#tentang" class="hover:text-white transition-colors">Tentang MPK</a></li>
+              <li><a href="#pilar" class="hover:text-white transition-colors">Pilar &amp; Program Kerja</a></li>
+              <li><a href="#portal" class="hover:text-white transition-colors">Portal Tautan</a></li>
+              <li><a href="#aspirasi" class="hover:text-white transition-colors">Kotak Aspirasi</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-widest text-[#E5B469]">Pengelolaan Situs</p>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+              Pengurus MPK dapat masuk untuk mengubah konten, logo, foto, kolom, dan status aspirasi.
+            </p>
+            <button type="button" onclick="handleAdminAccess()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition-all cursor-pointer">
+              <span>Masuk Panel Admin</span>
+              <span>→</span>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-neutral-400">
+          <p id="ftr-copyright">© 2026 MPK SMAN 17 Kota Bekasi. Seluruh hak cipta dilindungi.</p>
+          <p id="ftr-tagline" class="text-neutral-300 font-medium">Bermusyawarah • Mengawal • Menginspirasi</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =========================================================================
+       ADMIN EDITOR WORKSPACE (Protected by Email & Password Login)
+  ========================================================================== -->
+  <div id="admin-view" class="hidden min-h-screen bg-[#F8F6F2] pb-24">
+
+    <!-- Top Admin Toolbar -->
+    <div class="sticky top-0 z-40 bg-[#141413] text-[#F8F6F2] border-b border-white/10 px-4 sm:px-6 py-3.5">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-[#C98A2E] text-[#141413] text-xs font-bold uppercase tracking-wider">
+            Editor Admin
+          </span>
+          <span id="admin-active-email-badge" class="text-xs text-neutral-300 hidden sm:inline">
+            admin@mpk17bekasi.id
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exitAdminToPublic()"
+            class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition cursor-pointer">
+            Lihat Situs
+          </button>
+
+          <button type="button" onclick="exportStandaloneHtml()"
+            class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-[#E5B469] transition cursor-pointer">
+            Unduh HTML
+          </button>
+
+          <button type="button" onclick="saveAllAdminChanges()"
+            class="px-4 py-2 rounded-full bg-[#C98A2E] hover:bg-[#DDA042] text-[#141413] text-xs font-bold transition cursor-pointer">
+            Simpan Perubahan
+          </button>
+
+          <button type="button" onclick="logoutAdminSession()" title="Keluar"
+            class="px-3 py-2 rounded-full border border-white/20 hover:bg-rose-900/50 text-xs font-semibold text-neutral-200 transition cursor-pointer">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Form Sections -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+
+      <!-- 1. LOGO & FOTO (Upload File atau URL Gambar) -->
+      <div class="editorial-card p-6 sm:p-7 space-y-5">
+        <div class="border-b border-[#141413]/10 pb-3 flex items-center justify-between">
+          <div>
+            <h2 class="font-editorial font-bold text-2xl text-[#141413]">Logo &amp; Foto</h2>
+            <p class="text-xs text-[#66635C] mt-0.5">Unggah gambar dari perangkat atau tempelkan tautan URL gambar.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Logo 1 -->
+          <div class="p-4 rounded-2xl bg-[#F8F6F2] border border-[#141413]/12 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28]">Logo 1 (Sekolah)</label>
+            <div class="flex items-center gap-3.5">
+              <div id="adm-prev-logo1" class="w-14 h-14 rounded-full border border-[#141413]/15 bg-white overflow-hidden flex items-center justify-center shrink-0"></div>
+              <div class="flex-1 space-y-2">
+                <input type="file" accept="image/*" onchange="handleImageFile(event, 'logo1')"
+                  class="block w-full text-xs text-[#2C2B28] file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border file:border-[#141413]/20 file:bg-white file:text-xs file:font-semibold cursor-pointer" />
+                <input type="url" id="adm-url-logo1" placeholder="Atau tempel URL gambar..."
+                  onchange="applyImageUrl('logo1', this.value)"
+                  class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="clearMediaField('logo1')" class="text-xs text-[#7A2E26] hover:underline font-medium cursor-pointer">
+              Kembalikan ke logo bawaan
+            </button>
+          </div>
+
+          <!-- Logo 2 -->
+          <div class="p-4 rounded-2xl bg-[#F8F6F2] border border-[#141413]/12 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28]">Logo 2 (MPK)</label>
+            <div class="flex items-center gap-3.5">
+              <div id="adm-prev-logo2" class="w-14 h-14 rounded-full border border-[#141413]/15 bg-white overflow-hidden flex items-center justify-center shrink-0"></div>
+              <div class="flex-1 space-y-2">
+                <input type="file" accept="image/*" onchange="handleImageFile(event, 'logo2')"
+                  class="block w-full text-xs text-[#2C2B28] file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border file:border-[#141413]/20 file:bg-white file:text-xs file:font-semibold cursor-pointer" />
+                <input type="url" id="adm-url-logo2" placeholder="Atau tempel URL gambar..."
+                  onchange="applyImageUrl('logo2', this.value)"
+                  class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="clearMediaField('logo2')" class="text-xs text-[#7A2E26] hover:underline font-medium cursor-pointer">
+              Kembalikan ke logo bawaan
+            </button>
+          </div>
+
+          <!-- Foto / Visual Hero -->
+          <div class="p-4 rounded-2xl bg-[#F8F6F2] border border-[#141413]/12 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28]">Foto Utama (Hero)</label>
+            <div class="flex items-center gap-3.5">
+              <div id="adm-prev-heroImg" class="w-16 h-16 rounded-xl border border-[#141413]/15 bg-white overflow-hidden flex items-center justify-center shrink-0"></div>
+              <div class="flex-1 space-y-2">
+                <input type="file" accept="image/*" onchange="handleImageFile(event, 'heroImg')"
+                  class="block w-full text-xs text-[#2C2B28] file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border file:border-[#141413]/20 file:bg-white file:text-xs file:font-semibold cursor-pointer" />
+                <input type="url" id="adm-url-heroImg" placeholder="Atau tempel URL foto..."
+                  onchange="applyImageUrl('heroImg', this.value)"
+                  class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="clearMediaField('heroImg')" class="text-xs text-[#7A2E26] hover:underline font-medium cursor-pointer">
+              Kembalikan ke ilustrasi bawaan
+            </button>
+          </div>
+
+          <!-- Foto Bagian Tentang -->
+          <div class="p-4 rounded-2xl bg-[#F8F6F2] border border-[#141413]/12 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28]">Foto Bagian Tentang MPK</label>
+            <div class="flex items-center gap-3.5">
+              <div id="adm-prev-tentangImg" class="w-16 h-16 rounded-xl border border-[#141413]/15 bg-white overflow-hidden flex items-center justify-center shrink-0"></div>
+              <div class="flex-1 space-y-2">
+                <input type="file" accept="image/*" onchange="handleImageFile(event, 'tentangImg')"
+                  class="block w-full text-xs text-[#2C2B28] file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border file:border-[#141413]/20 file:bg-white file:text-xs file:font-semibold cursor-pointer" />
+                <input type="url" id="adm-url-tentangImg" placeholder="Atau tempel URL foto..."
+                  onchange="applyImageUrl('tentangImg', this.value)"
+                  class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="clearMediaField('tentangImg')" class="text-xs text-[#7A2E26] hover:underline font-medium cursor-pointer">
+              Kembalikan ke ilustrasi bawaan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TEKS HERO & PITA BERJALAN -->
+      <div class="editorial-card p-6 sm:p-7 space-y-5">
+        <h2 class="font-editorial font-bold text-2xl text-[#141413] border-b border-[#141413]/10 pb-3">
+          Bagian Hero &amp; Pita Nilai
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Lencana Periode</label>
+            <input type="text" id="adm-hero-periode" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Kicker / Sub-identitas</label>
+            <input type="text" id="adm-hero-kicker" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Judul Utama (Baris 1)</label>
+            <input type="text" id="adm-hero-main" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Judul Miring (Baris 2)</label>
+            <input type="text" id="adm-hero-italic" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm italic" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Paragraf Pembuka</label>
+          <textarea id="adm-hero-lead" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Caption Foto Hero</label>
+            <input type="text" id="adm-hero-cap" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Sub-caption Foto</label>
+            <input type="text" id="adm-hero-subcap" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Username Instagram</label>
+            <input type="text" id="adm-hero-ig" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="p-3.5 rounded-2xl bg-[#F8F6F2] border border-[#141413]/10 space-y-2">
+            <label class="block text-[11px] font-bold uppercase text-[#66635C]">Statistik 1</label>
+            <input type="text" id="adm-stat1-val" placeholder="Nilai" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-sm font-bold" />
+            <input type="text" id="adm-stat1-lbl" placeholder="Keterangan" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-xs" />
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F8F6F2] border border-[#141413]/10 space-y-2">
+            <label class="block text-[11px] font-bold uppercase text-[#66635C]">Statistik 2</label>
+            <input type="text" id="adm-stat2-val" placeholder="Nilai" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-sm font-bold" />
+            <input type="text" id="adm-stat2-lbl" placeholder="Keterangan" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-xs" />
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F8F6F2] border border-[#141413]/10 space-y-2">
+            <label class="block text-[11px] font-bold uppercase text-[#66635C]">Statistik 3</label>
+            <input type="text" id="adm-stat3-val" placeholder="Nilai" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-sm font-bold" />
+            <input type="text" id="adm-stat3-lbl" placeholder="Keterangan" class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">
+            Teks Pita Berjalan (Satu baris = satu item)
+          </label>
+          <textarea id="adm-marquee-items" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm"></textarea>
+        </div>
+      </div>
+
+      <!-- 3. TENTANG MPK, VISI & KOMITMEN -->
+      <div class="editorial-card p-6 sm:p-7 space-y-4">
+        <h2 class="font-editorial font-bold text-2xl text-[#141413] border-b border-[#141413]/10 pb-3">
+          Tentang MPK &amp; Visi Organisasi
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Judul Seksi</label>
+            <input type="text" id="adm-tentang-heading" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Keterangan Foto</label>
+            <input type="text" id="adm-tentang-cap" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Deskripsi Organisasi</label>
+          <textarea id="adm-tentang-body" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Visi Utama</label>
+            <textarea id="adm-tentang-visi" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Komitmen Peran</label>
+            <textarea id="adm-tentang-komitmen" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. KELOLA KOLOM / KARTU PILAR & PROGRAM KERJA -->
+      <div class="editorial-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#141413]/10 pb-3">
+          <div>
+            <h2 class="font-editorial font-bold text-2xl text-[#141413]">Pilar &amp; Program Kerja (Kolom Kartu)</h2>
+            <p class="text-xs text-[#66635C]">Tambah, ubah, atau hapus kartu pilar maupun program kerja MPK.</p>
+          </div>
+          <button type="button" onclick="addPilarCard()"
+            class="px-4 py-2 rounded-full bg-[#141413] hover:bg-[#7A2E26] text-white text-xs font-semibold transition cursor-pointer">
+            + Tambah Kartu Pilar
+          </button>
+        </div>
+
+        <div id="admin-pillars-editor" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- 5. KELOLA KOLOM / KARTU PORTAL TAUTAN -->
+      <div class="editorial-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#141413]/10 pb-3">
+          <div>
+            <h2 class="font-editorial font-bold text-2xl text-[#141413]">Portal &amp; Tautan Resmi</h2>
+            <p class="text-xs text-[#66635C]">Atur tautan kanal resmi MPK. Kosongkan URL bila kanal masih dalam persiapan.</p>
+          </div>
+          <button type="button" onclick="addPortalCard()"
+            class="px-4 py-2 rounded-full bg-[#141413] hover:bg-[#7A2E26] text-white text-xs font-semibold transition cursor-pointer">
+            + Tambah Tautan Portal
+          </button>
+        </div>
+
+        <div id="admin-portals-editor" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- 6. PENGELOLAAN KOTAK ASPIRASI MASUK -->
+      <div class="editorial-card p-6 sm:p-7 space-y-4">
+        <div class="border-b border-[#141413]/10 pb-3 flex items-center justify-between">
+          <div>
+            <h2 class="font-editorial font-bold text-2xl text-[#141413]">Manajemen Aspirasi Siswa</h2>
+            <p class="text-xs text-[#66635C]">Perbarui status tindak lanjut atau hapus entri aspirasi.</p>
+          </div>
+          <span id="admin-asp-total-badge" class="px-3 py-1 rounded-full bg-[#EFECE6] text-xs font-bold text-[#141413]">
+            0 Entri
+          </span>
+        </div>
+
+        <div id="admin-aspirasi-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- 7. FOOTER & IDENTITAS SEKOLAH -->
+      <div class="editorial-card p-6 sm:p-7 space-y-4">
+        <h2 class="font-editorial font-bold text-2xl text-[#141413] border-b border-[#141413]/10 pb-3">
+          Identitas &amp; Footer
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Nama Sekolah</label>
+            <input type="text" id="adm-ftr-school" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Tagline Footer</label>
+            <input type="text" id="adm-ftr-tagline" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#2C2B28] mb-1.5">Alamat Lengkap</label>
+          <input type="text" id="adm-ftr-address" class="w-full px-3.5 py-2.5 rounded-xl border border-[#141413]/15 text-sm" />
+        </div>
+      </div>
+
+      <!-- 8. KEAMANAN AKUN ADMIN (Ganti Email & Password) -->
+      <div class="editorial-card p-6 sm:p-7 space-y-5">
+        <h2 class="font-editorial font-bold text-2xl text-[#141413] border-b border-[#141413]/10 pb-3">
+          Pengaturan Akun Admin (Email &amp; Password)
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Change Email -->
+          <div class="p-4 rounded-2xl bg-[#F8F6F2] border border-[#141413]/12 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#7A2E26]">Ubah Email Admin</h3>
+            <p class="text-xs text-[#59564F]">
+              Email aktif saat ini: <strong id="adm-current-email-text" class="text-[#141413]">admin@mpk17bekasi.id</strong>
+            </p>
+            <input type="email" id="adm-email-baru" placeholder="Masukkan email baru..."
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#141413]/15 text-sm" />
+            <button type="button" onclick="updateAdminEmail()"
+              class="px-4 py-2.5 rounded-full bg-[#141413] hover:bg-[#2C2B28] text-white text-xs font-semibold transition cursor-pointer">
+              Perbarui Email
+            </button>
+          </div>
+
+          <!-- Change Password -->
+          <div class="p-4 rounded-2xl bg-[#F8F6F2] border border-[#141413]/12 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#C98A2E]">Ubah Password Admin</h3>
+            <input type="password" id="adm-pass-lama" placeholder="Password saat ini"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#141413]/15 text-sm" />
+            <input type="password" id="adm-pass-baru" placeholder="Password baru (minimal 8 karakter)"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#141413]/15 text-sm" />
+            <input type="password" id="adm-pass-konfirmasi" placeholder="Ulangi password baru"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#141413]/15 text-sm" />
+            <button type="button" onclick="updateAdminPassword()"
+              class="px-4 py-2.5 rounded-full bg-[#7A2E26] hover:bg-[#5E221B] text-white text-xs font-semibold transition cursor-pointer">
+              Perbarui Password
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ADMIN LOGIN MODAL (Email + Password Authentication)
+  ========================================================================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-[#141413]/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#F8F6F2] border border-[#141413]/15 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-5">
+      <button type="button" onclick="closeLoginModal()" aria-label="Tutup jendela login"
+        class="w-8 h-8 rounded-full bg-white border border-[#141413]/15 flex items-center justify-center text-xs font-bold text-[#141413] hover:bg-[#EFECE6] absolute top-5 right-5 cursor-pointer">
+        ✕
+      </button>
+
+      <div class="space-y-1.5">
+        <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#7A2E26]">
+          Autentikasi Pengurus
+        </span>
+        <h3 class="font-editorial font-bold text-2xl sm:text-3xl text-[#141413]">
+          Masuk Panel Admin
+        </h3>
+        <p class="text-xs sm:text-sm text-[#59564F]">
+          Silakan masukkan email dan kata sandi admin MPK SMAN 17 Kota Bekasi.
+        </p>
+      </div>
+
+      <form onsubmit="submitLoginForm(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#2C2B28] mb-1">Email Admin</label>
+          <input type="email" id="login-email" required placeholder="admin@mpk17bekasi.id"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#141413]/15 text-sm focus:outline-none focus:border-[#C98A2E]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#2C2B28] mb-1">Password</label>
+          <input type="password" id="login-password" required placeholder="Masukkan password"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#141413]/15 text-sm focus:outline-none focus:border-[#C98A2E]" />
+        </div>
+
+        <div id="login-error-banner" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-800">
+          Email atau password tidak sesuai. Silakan periksa kembali.
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 rounded-full bg-[#141413] hover:bg-[#7A2E26] text-white text-sm font-semibold transition-all cursor-pointer">
+          Masuk ke Editor Admin
+        </button>
+      </form>
+
+      <div class="p-3.5 rounded-2xl bg-white border border-[#141413]/10 text-xs text-[#59564F] space-y-0.5">
+        <p class="font-semibold text-[#141413]">Kredensial Bawaan:</p>
+        <p>Email: <span class="font-mono text-[#141413]">admin@mpk17bekasi.id</span></p>
+        <p>Password: <span class="font-mono text-[#141413]">mpk17bekasi</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="editorial-toast" class="hidden fixed bottom-6 right-6 z-50 bg-[#141413] text-[#F8F6F2] border border-[#C98A2E]/50 px-4 py-3 rounded-2xl shadow-xl text-xs font-medium flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-[#E5B469]"></span>
+    <span id="editorial-toast-text">Perubahan disimpan.</span>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT: STATE, RENDERING, ANIMATIONS, ASPIRASI & ADMIN CMS
+  ========================================================================== -->
+  <script>
+    const STORAGE_DATA_KEY = 'mpk17_bekasi_editorial_data_v1';
+    const STORAGE_AUTH_KEY = 'mpk17_bekasi_editorial_auth_v1';
+    const SESSION_AUTH_KEY = 'mpk17_bekasi_editorial_session';
+
+    const DEFAULT_AUTH = {
+      email: 'admin@mpk17bekasi.id',
+      password: 'mpk17bekasi'
+    };
+
+    // Refined editorial vector emblems & illustrations (used when no custom image is uploaded)
+    const DEFAULT_MEDIA = {
+      logo1: `
+        <svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="37" fill="#F8F6F2" stroke="#141413" stroke-width="2"/>
+          <path d="M40 13 L64 25 L58 56 L40 67 L22 56 L16 25 Z" fill="#EFECE6" stroke="#7A2E26" stroke-width="2.5"/>
+          <text x="40" y="39" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="15" fill="#141413">17</text>
+          <text x="40" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="7.5" letter-spacing="1" fill="#7A2E26">BKS</text>
+        </svg>`,
+      logo2: `
+        <svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="37" fill="#141413"/>
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#C98A2E" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="40" y="44" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="#F8F6F2">MPK</text>
+        </svg>`,
+      heroVisual: `
+        <svg viewBox="0 0 480 520" class="w-full h-full">
+          <rect width="480" height="520" fill="#F3EFE8"/>
+          <!-- Decorative architectural arches -->
+          <path d="M90 450 L90 210 A150 150 0 0 1 390 210 L390 450 Z" fill="#FFFFFF" stroke="#141413" stroke-width="2"/>
+          <path d="M120 450 L120 225 A120 120 0 0 1 360 225 L360 450 Z" fill="#FAF8F5" stroke="#C98A2E" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+          <!-- Editorial Seal & Emblem -->
+          <circle cx="240" cy="215" r="78" fill="#141413"/>
+          <circle cx="240" cy="215" r="70" fill="none" stroke="#E5B469" stroke-width="1.5"/>
+          <text x="240" y="202" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="10" letter-spacing="3" fill="#E5B469">MAJELIS SISWA</text>
+          <text x="240" y="232" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="34" fill="#F8F6F2">MPK 17</text>
+          <text x="240" y="254" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="11" letter-spacing="1.5" fill="#D4D0C8">KOTA BEKASI</text>
+
+          <!-- Editorial Quote Card inside frame -->
+          <rect x="64" y="330" width="352" height="96" rx="16" fill="#141413"/>
+          <line x1="88" y1="354" x2="128" y2="354" stroke="#E5B469" stroke-width="2.5"/>
+          <text x="88" y="380" font-family="Fraunces, serif" font-style="italic" font-size="17" fill="#F8F6F2">"Demokrasi sekolah tumbuh dari</text>
+          <text x="88" y="404" font-family="Fraunces, serif" font-style="italic" font-size="17" fill="#E5B469">dialog terbuka dan tanggung jawab."</text>
+        </svg>`,
+      tentangVisual: `
+        <svg viewBox="0 0 640 440" class="w-full h-full">
+          <rect width="640" height="440" fill="#EFECE6"/>
+          <!-- Warm editorial collage composition -->
+          <rect x="44" y="42" width="552" height="356" rx="20" fill="#FFFFFF" stroke="#141413" stroke-width="1.5"/>
+          <rect x="76" y="76" width="220" height="288" rx="14" fill="#141413"/>
+          <text x="186" y="130" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="2.5" fill="#E5B469">LEGISLASI &amp; KAJIAN</text>
+          <text x="186" y="210" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="48" fill="#F8F6F2">01—04</text>
+          <line x1="126" y1="238" x2="246" y2="238" stroke="#C98A2E" stroke-width="2"/>
+          <text x="186" y="272" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#D6D3CD">Aspirasi, AD/ART,</text>
+          <text x="186" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#D6D3CD">Seleksi &amp; Pengawasan</text>
+
+          <!-- Right editorial notes -->
+          <rect x="322" y="76" width="242" height="134" rx="14" fill="#F8F6F2" stroke="#141413" stroke-width="1.2"/>
+          <text x="346" y="108" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="1.5" fill="#7A2E26">RUANG MUSYAWARAH</text>
+          <text x="346" y="138" font-family="Fraunces, serif" font-weight="600" font-size="20" fill="#141413">Perwakilan Tiap Kelas</text>
+          <text x="346" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#59564F">Menghimpun kebutuhan nyata</text>
+          <text x="346" y="186" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#59564F">siswa secara berjenjang.</text>
+
+          <rect x="322" y="230" width="242" height="134" rx="14" fill="#C98A2E" fill-opacity="0.14" stroke="#C98A2E" stroke-width="1.2"/>
+          <text x="346" y="262" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="1.5" fill="#8F5E16">AKUNTABILITAS</text>
+          <text x="346" y="292" font-family="Fraunces, serif" font-weight="600" font-size="20" fill="#141413">Kawal Program Kerja</text>
+          <text x="346" y="320" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#2C2B28">Evaluasi berkala agar</text>
+          <text x="346" y="340" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#2C2B28">program berdampak luas.</text>
+        </svg>`
+    };
+
+    const DEFAULT_DATA = {
+      logo1: '',
+      logo2: '',
+      heroImg: '',
+      tentangImg: '',
+      heroPeriode: 'Periode Kepengurusan 2026/2027',
+      heroKicker: 'Majelis Permusyawaratan Kelas • SMAN 17 Kota Bekasi',
+      heroMain: 'Suara Siswa,',
+      heroItalic: 'Kedaulatan Bersama.',
+      heroLead: 'Ruang musyawarah, penyaluran aspirasi, legislasi kesiswaan, serta pengawalan program kerja yang transparan dan berintegritas di lingkungan SMAN 17 Kota Bekasi.',
+      heroCap: 'Forum Musyawarah & Aspirasi',
+      heroSubcap: 'Menjembatani gagasan kelas ke kebijakan sekolah',
+      heroIg: '@mpksman17bks',
+      stat1Val: '4 Pilar',
+      stat1Lbl: 'Fungsi utama MPK',
+      stat2Val: 'Terbuka',
+      stat2Lbl: 'Kanal aspirasi siswa',
+      stat3Val: 'SMAN 17',
+      stat3Lbl: 'Kota Bekasi',
+      marqueeItems: [
+        'Aspirasi Terbuka',
+        'Legislasi & AD/ART',
+        'Demokrasi Pelajar',
+        'Pengawasan Program Kerja',
+        'Musyawarah Mufakat',
+        'SMAN 17 Kota Bekasi'
+      ],
+      tentangHeading: 'Mengenal Majelis Permusyawaratan Kelas',
+      tentangCap: 'Dokumentasi Kegiatan & Musyawarah MPK',
+      tentangBody: 'MPK SMAN 17 Kota Bekasi merupakan lembaga legislatif kesiswaan yang menghimpun aspirasi dari setiap perwakilan kelas, menyusun serta mengawal aturan dasar organisasi, menyeleksi kepengurusan OSIS, dan mengevaluasi pelaksanaan program kerja agar selaras dengan kebutuhan warga sekolah.',
+      tentangVisi: 'Mewujudkan MPK yang aspiratif, transparan, dan berintegritas sebagai penggerak demokrasi pelajar SMAN 17 Bekasi.',
+      tentangKomitmen: 'Menjaga keseimbangan antara kebebasan berpendapat siswa, tata kelola organisasi, dan keharmonisan sekolah.',
+      pillars: [
+        {
+          code: '01',
+          category: 'Aspirasi',
+          title: 'Penampung & Penyalur Aspirasi',
+          desc: 'Menghimpun masukan, gagasan, dan keluhan siswa dari seluruh kelas untuk dibahas dan diteruskan secara konstruktif.'
+        },
+        {
+          code: '02',
+          category: 'Legislasi',
+          title: 'Penyusunan Aturan & Seleksi',
+          desc: 'Menyusun, meninjau, dan menetapkan landasan aturan organisasi kesiswaan serta proses seleksi kepengurusan OSIS.'
+        },
+        {
+          code: '03',
+          category: 'Pengawasan',
+          title: 'Pengawalan Program Kerja',
+          desc: 'Memantau pelaksanaan dan evaluasi program kerja agar berjalan terukur, tertib administrasi, dan tepat sasaran.'
+        },
+        {
+          code: '04',
+          category: 'Demokrasi',
+          title: 'Budaya Musyawarah Sekolah',
+          desc: 'Menumbuhkan iklim diskusi yang sehat, inklusif, dan beretika bagi seluruh siswa SMAN 17 Kota Bekasi.'
+        }
+      ],
+      portals: [
+        {
+          tag: 'Media Sosial Resmi',
+          title: 'Instagram @mpksman17bks',
+          desc: 'Pengumuman resmi, dokumentasi sidang, informasi rekrutmen, serta aktivitas harian MPK SMAN 17 Bekasi.',
+          ctaLabel: 'Kunjungi Profil',
+          url: 'https://instagram.com/mpksman17bks'
+        },
+        {
+          tag: 'Literasi & Bahasa',
+          title: 'Portal Kebahasaan',
+          desc: 'Ruang karya tulis, diskusi bahasa, dan publikasi kegiatan kebahasaan pelajar SMAN 17 Kota Bekasi.',
+          ctaLabel: 'Buka Portal',
+          url: ''
+        },
+        {
+          tag: 'Seni & Tradisi',
+          title: 'Portal Kebudayaan',
+          desc: 'Etalase apresiasi seni, ekspresi budaya, dan agenda pelestarian tradisi sekolah.',
+          ctaLabel: 'Buka Portal',
+          url: ''
+        }
+      ],
+      aspirations: [
+        {
+          id: 101,
+          sender: 'Perwakilan XI MIPA 2',
+          kelas: 'XI MIPA 2',
+          category: 'Fasilitas Sekolah',
+          message: 'Penambahan titik stopkontak dan kipas angin tambahan di area ruang diskusi siswa agar lebih nyaman saat belajar kelompok.',
+          status: 'Diproses',
+          date: '05 Des 2026'
+        },
+        {
+          id: 102,
+          sender: 'Anonim',
+          kelas: 'XII IPS 1',
+          category: 'Kegiatan & Ekstrakurikuler',
+          message: 'Semoga jadwal latihan ekstrakurikuler menjelang ujian sekolah dapat diatur lebih seimbang dengan waktu istirahat.',
+          status: 'Ditindaklanjuti',
+          date: '03 Des 2026'
+        },
+        {
+          id: 103,
+          sender: 'Nadia Kusuma',
+          kelas: 'X-4',
+          category: 'Kebijakan & Tata Tertib',
+          message: 'Usulan infografis ringkas mengenai alur penyampaian aspirasi kelas agar siswa baru lebih mudah memahaminya.',
+          status: 'Menunggu',
+          date: '07 Des 2026'
+        }
+      ],
+      footerSchool: 'SMA Negeri 17 Kota Bekasi',
+      footerAddress: 'Jl. H. Ilyas No. 17, Jaka Mulya, Kecamatan Bekasi Selatan, Kota Bekasi, Jawa Barat.',
+      footerTagline: 'Bermusyawarah • Mengawal • Menginspirasi'
+    };
+
+    let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let authConfig = { ...DEFAULT_AUTH };
+    let activeAspFilter = 'Semua';
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderPublicUI();
+      initMotionSystem();
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    });
+
+    function loadState() {
+      try {
+        const savedData = localStorage.getItem(STORAGE_DATA_KEY);
+        if (savedData) {
+          appData = { ...DEFAULT_DATA, ...JSON.parse(savedData) };
+        }
+        const savedAuth = localStorage.getItem(STORAGE_AUTH_KEY);
+        if (savedAuth) {
+          authConfig = { ...DEFAULT_AUTH, ...JSON.parse(savedAuth) };
+        }
+      } catch (err) {
+        console.warn('Gagal memuat data lokal:', err);
+      }
+    }
+
+    function saveDataToStorage() {
+      try {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
+      } catch (err) {
+        showToast('Penyimpanan penuh: gunakan gambar berukuran lebih kecil.');
+      }
+    }
+
+    function updateScrollProgress() {
+      const docEl = document.documentElement;
+      const scrollTop = docEl.scrollTop || document.body.scrollTop;
+      const scrollHeight = docEl.scrollHeight - docEl.clientHeight;
+      const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+      document.getElementById('scroll-progress-bar').style.width = pct + '%';
+
+      const header = document.getElementById('site-header');
+      if (scrollTop > 16) {
+        header.classList.add('shadow-xs');
+      } else {
+        header.classList.remove('shadow-xs');
+      }
+    }
+
+    // =========================================================================
+    // RENDER PUBLIC EDITORIAL PORTAL
+    // =========================================================================
+    function renderMediaBlock(customSrc, fallbackSvg, altText) {
+      if (customSrc && customSrc.trim() !== '') {
+        return `<img src="${escapeAttr(customSrc)}" alt="${escapeAttr(altText)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`;
+      }
+      return fallbackSvg;
+    }
+
+    function renderPublicUI() {
+      // Logos (Header & Footer)
+      const l1 = renderMediaBlock(appData.logo1, DEFAULT_MEDIA.logo1, 'Logo Sekolah');
+      const l2 = renderMediaBlock(appData.logo2, DEFAULT_MEDIA.logo2, 'Logo MPK');
+      document.getElementById('hdr-logo-1').innerHTML = l1;
+      document.getElementById('hdr-logo-2').innerHTML = l2;
+      document.getElementById('ftr-logo-1').innerHTML = l1;
+      document.getElementById('ftr-logo-2').innerHTML = l2;
+
+      // Instagram links
+      const handleClean = (appData.heroIg || '@mpksman17bks').trim();
+      const handleWithAt = handleClean.startsWith('@') ? handleClean : '@' + handleClean;
+      const igUrl = 'https://instagram.com/' + handleWithAt.replace(/^@/, '');
+      document.getElementById('hdr-ig-text').textContent = handleWithAt;
+      document.getElementById('hdr-ig-link').href = igUrl;
+      document.getElementById('mob-ig-link').href = igUrl;
+      document.getElementById('mob-ig-link').textContent = `Instagram ${handleWithAt} ↗`;
+
+      // Admin button label
+      const isLoggedIn = localStorage.getItem(SESSION_AUTH_KEY) === 'true';
+      document.getElementById('hdr-admin-label').textContent = isLoggedIn ? 'Editor' : 'Admin';
+
+      // Hero section
+      document.getElementById('hero-periode-badge').textContent = appData.heroPeriode;
+      document.getElementById('hero-kicker').textContent = appData.heroKicker;
+      document.getElementById('hero-headline-main').textContent = appData.heroMain;
+      document.getElementById('hero-headline-italic').textContent = appData.heroItalic;
+      document.getElementById('hero-lead').textContent = appData.heroLead;
+      document.getElementById('hero-visual-container').innerHTML = renderMediaBlock(appData.heroImg, DEFAULT_MEDIA.heroVisual, 'Visual Utama MPK');
+      document.getElementById('hero-visual-caption').textContent = appData.heroCap;
+      document.getElementById('hero-visual-subcaption').textContent = appData.heroSubcap;
+
+      document.getElementById('hero-stat1-val').textContent = appData.stat1Val;
+      document.getElementById('hero-stat1-lbl').textContent = appData.stat1Lbl;
+      document.getElementById('hero-stat2-val').textContent = appData.stat2Val;
+      document.getElementById('hero-stat2-lbl').textContent = appData.stat2Lbl;
+      document.getElementById('hero-stat3-val').textContent = appData.stat3Val;
+      document.getElementById('hero-stat3-lbl').textContent = appData.stat3Lbl;
+
+      // Marquee strip
+      const items = (appData.marqueeItems || []).filter(Boolean);
+      const repeated = items.map(item => `
+        <span class="inline-flex items-center gap-8">
+          <span>${escapeHtml(item)}</span>
+          <span class="text-[#E5B469]">◆</span>
+        </span>
+      `).join('');
+      document.getElementById('marquee-stream').innerHTML = repeated + repeated + repeated;
+
+      // Tentang section
+      document.getElementById('tentang-visual-container').innerHTML = renderMediaBlock(appData.tentangImg, DEFAULT_MEDIA.tentangVisual, 'Tentang MPK');
+      document.getElementById('tentang-photo-caption').textContent = appData.tentangCap;
+      document.getElementById('tentang-heading').textContent = appData.tentangHeading;
+      document.getElementById('tentang-body').textContent = appData.tentangBody;
+      document.getElementById('tentang-visi').textContent = appData.tentangVisi;
+      document.getElementById('tentang-komitmen').textContent = appData.tentangKomitmen;
+
+      // Pillars / Work Program Cards
+      document.getElementById('pillars-grid').innerHTML = (appData.pillars || []).map((p, idx) => {
+        const numFormatted = p.code || String(idx + 1).padStart(2, '0');
+        return `
+          <article class="editorial-card p-6 flex flex-col justify-between space-y-5 pillar-card">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-editorial font-bold text-2xl text-[#C98A2E]">${escapeHtml(numFormatted)}</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F8F6F2] text-[#7A2E26] border border-[#141413]/10">
+                  ${escapeHtml(p.category || 'Pilar')}
+                </span>
+              </div>
+              <h3 class="font-editorial font-bold text-xl text-[#141413] leading-snug">
+                ${escapeHtml(p.title)}
+              </h3>
+              <p class="text-sm text-[#59564F] leading-relaxed">
+                ${escapeHtml(p.desc)}
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#141413]/8 text-[11px] font-semibold uppercase tracking-wider text-[#66635C]">
+              MPK SMAN 17 Bekasi
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Portals / Quick Links Cards
+      document.getElementById('portals-grid').innerHTML = (appData.portals || []).map(item => {
+        const hasUrl = item.url && item.url.trim() !== '';
+        const actionText = hasUrl ? (item.ctaLabel || 'Kunjungi Tautan') : 'Segera Hadir';
+        const clickAttr = hasUrl
+          ? `onclick="window.open('${escapeAttr(item.url)}', '_blank', 'noopener')"`
+          : `onclick="showToast('Tautan portal ini belum dipasang atau masih dalam persiapan.')"`;
+
+        return `
+          <div ${clickAttr}
+            class="editorial-card p-6 flex flex-col justify-between space-y-5 cursor-pointer group">
+            <div class="space-y-2.5">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#8F5E16]">
+                ${escapeHtml(item.tag || 'Kanal Resmi')}
+              </span>
+              <h3 class="font-editorial font-bold text-xl text-[#141413] group-hover:text-[#7A2E26] transition-colors">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-sm text-[#59564F] leading-relaxed">
+                ${escapeHtml(item.desc)}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#141413]/8 flex items-center justify-between text-xs font-bold ${hasUrl ? 'text-[#141413]' : 'text-[#8A867E]'}">
+              <span>${escapeHtml(actionText)}</span>
+              <span class="group-hover:translate-x-1 transition-transform">${hasUrl ? '↗' : '•'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Aspirasi Feed
+      renderAspirasiFeed();
+
+      // Footer
+      document.getElementById('ftr-school-name').textContent = appData.footerSchool;
+      document.getElementById('ftr-school-address').textContent = appData.footerAddress;
+      document.getElementById('ftr-tagline').textContent = appData.footerTagline;
+      document.getElementById('ftr-copyright').textContent = `© 2026 ${appData.footerSchool}. Seluruh hak cipta dilindungi.`;
+    }
+
+    // =========================================================================
+    // ASPIRASI SUBMISSION, FILTERING & LIVE FEED
+    // =========================================================================
+    function toggleAnonMode() {
+      const checked = document.getElementById('asp-anon-toggle').checked;
+      const namaInput = document.getElementById('asp-nama');
+      if (checked) {
+        namaInput.value = 'Anonim';
+        namaInput.disabled = true;
+        namaInput.classList.add('opacity-60');
+      } else {
+        if (namaInput.value === 'Anonim') namaInput.value = '';
+        namaInput.disabled = false;
+        namaInput.classList.remove('opacity-60');
+      }
+    }
+
+    function handleAspirasiSubmit(event) {
+      event.preventDefault();
+      const isAnon = document.getElementById('asp-anon-toggle').checked;
+      const rawName = document.getElementById('asp-nama').value.trim();
+      const sender = isAnon || !rawName ? 'Anonim' : rawName;
+      const kelas = document.getElementById('asp-kelas').value.trim() || 'Siswa SMAN 17';
+      const category = document.getElementById('asp-kategori').value;
+      const message = document.getElementById('asp-pesan').value.trim();
+
+      if (!message) return;
+
+      const formattedDate = new Date().toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+
+      appData.aspirations.unshift({
+        id: Date.now(),
+        sender,
+        kelas,
+        category,
+        message,
+        status: 'Menunggu',
+        date: formattedDate
+      });
+
+      saveDataToStorage();
+      document.getElementById('aspirasi-submit-form').reset();
+      toggleAnonMode();
+      renderAspirasiFeed();
+      showToast('Aspirasi berhasil dikirim dan tercatat di daftar.');
+    }
+
+    function setAspFilter(filterName) {
+      activeAspFilter = filterName;
+      document.querySelectorAll('.asp-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === filterName;
+        if (active) {
+          btn.className = 'asp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#C98A2E] text-[#141413] cursor-pointer';
+        } else {
+          btn.className = 'asp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white/8 hover:bg-white/15 text-neutral-200 cursor-pointer';
+        }
+      });
+      renderAspirasiFeed();
+    }
+
+    function getStatusBadgeStyle(status) {
+      if (status === 'Ditindaklanjuti') {
+        return 'bg-emerald-950/80 text-emerald-300 border-emerald-500/30';
+      }
+      if (status === 'Diproses') {
+        return 'bg-amber-950/80 text-[#E5B469] border-[#C98A2E]/40';
+      }
+      return 'bg-white/8 text-neutral-300 border-white/15';
+    }
+
+    function renderAspirasiFeed() {
+      const allItems = appData.aspirations || [];
+      const filtered = activeAspFilter === 'Semua'
+        ? allItems
+        : allItems.filter(a => a.status === activeAspFilter);
+
+      document.getElementById('asp-summary-count').textContent =
+        `Menampilkan ${filtered.length} dari ${allItems.length} aspirasi tercatat`;
+
+      const container = document.getElementById('aspirasi-live-feed');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-white/10 bg-[#1D1C1A] p-8 text-center text-sm text-neutral-400">
+            Belum ada aspirasi untuk kategori status "${escapeHtml(activeAspFilter)}".
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="rounded-2xl bg-[#1D1C1A] border border-white/10 hover:border-white/20 p-5 space-y-3 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-bold text-white">${escapeHtml(item.sender)}</span>
+              <span class="text-neutral-500">•</span>
+              <span class="text-neutral-400">${escapeHtml(item.kelas)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/8 text-neutral-300 text-[11px]">
+                ${escapeHtml(item.category)}
+              </span>
+            </div>
+
+            <span class="px-2.5 py-1 rounded-full border text-[11px] font-semibold ${getStatusBadgeStyle(item.status)}">
+              ${escapeHtml(item.status)}
+            </span>
+          </div>
+
+          <p class="text-sm text-neutral-200 leading-relaxed">
+            ${escapeHtml(item.message)}
+          </p>
+
+          <div class="text-[11px] text-neutral-500">
+            Dikirim pada ${escapeHtml(item.date)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // GSAP & SCROLLTRIGGER MOTION SYSTEM
+    // =========================================================================
+    function initMotionSystem() {
+      if (typeof gsap === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-stagger', {
+        y: 24,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      gsap.utils.toArray('.reveal-section').forEach(sec => {
+        gsap.from(sec, {
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 86%',
+            once: true
+          },
+          y: 26,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        });
+      });
+    }
+
+    // =========================================================================
+    // MOBILE NAVIGATION
+    // =========================================================================
+    function toggleMobileMenu() {
+      document.getElementById('mobile-nav-drawer').classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-nav-drawer').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ADMIN AUTHENTICATION (EMAIL + PASSWORD)
+    // =========================================================================
+    function handleAdminAccess() {
+      if (localStorage.getItem(SESSION_AUTH_KEY) === 'true') {
+        openAdminEditor();
+      } else {
+        document.getElementById('login-email').value = '';
+        document.getElementById('login-password').value = '';
+        document.getElementById('login-error-banner').classList.add('hidden');
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+      }
+    }
+
+    function closeLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function submitLoginForm(event) {
+      event.preventDefault();
+      const inputEmail = document.getElementById('login-email').value.trim().toLowerCase();
+      const inputPass = document.getElementById('login-password').value;
+
+      if (inputEmail === authConfig.email.trim().toLowerCase() && inputPass === authConfig.password) {
+        localStorage.setItem(SESSION_AUTH_KEY, 'true');
+        closeLoginModal();
+        openAdminEditor();
+        showToast('Berhasil masuk ke Editor Admin.');
+      } else {
+        document.getElementById('login-error-banner').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdminSession() {
+      localStorage.removeItem(SESSION_AUTH_KEY);
+      exitAdminToPublic();
+      showToast('Sesi admin telah berakhir.');
+    }
+
+    // =========================================================================
+    // ADMIN EDITOR WORKSPACE & DYNAMIC COLUMNS
+    // =========================================================================
+    function openAdminEditor() {
+      document.getElementById('public-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      document.getElementById('admin-active-email-badge').textContent = authConfig.email;
+      document.getElementById('adm-current-email-text').textContent = authConfig.email;
+
+      refreshAdminMediaPreviews();
+
+      document.getElementById('adm-hero-periode').value = appData.heroPeriode;
+      document.getElementById('adm-hero-kicker').value = appData.heroKicker;
+      document.getElementById('adm-hero-main').value = appData.heroMain;
+      document.getElementById('adm-hero-italic').value = appData.heroItalic;
+      document.getElementById('adm-hero-lead').value = appData.heroLead;
+      document.getElementById('adm-hero-cap').value = appData.heroCap;
+      document.getElementById('adm-hero-subcap').value = appData.heroSubcap;
+      document.getElementById('adm-hero-ig').value = appData.heroIg;
+
+      document.getElementById('adm-stat1-val').value = appData.stat1Val;
+      document.getElementById('adm-stat1-lbl').value = appData.stat1Lbl;
+      document.getElementById('adm-stat2-val').value = appData.stat2Val;
+      document.getElementById('adm-stat2-lbl').value = appData.stat2Lbl;
+      document.getElementById('adm-stat3-val').value = appData.stat3Val;
+      document.getElementById('adm-stat3-lbl').value = appData.stat3Lbl;
+
+      document.getElementById('adm-marquee-items').value = (appData.marqueeItems || []).join('\n');
+
+      document.getElementById('adm-tentang-heading').value = appData.tentangHeading;
+      document.getElementById('adm-tentang-cap').value = appData.tentangCap;
+      document.getElementById('adm-tentang-body').value = appData.tentangBody;
+      document.getElementById('adm-tentang-visi').value = appData.tentangVisi;
+      document.getElementById('adm-tentang-komitmen').value = appData.tentangKomitmen;
+
+      renderAdminPillarsEditor();
+      renderAdminPortalsEditor();
+      renderAdminAspirationsList();
+
+      document.getElementById('adm-ftr-school').value = appData.footerSchool;
+      document.getElementById('adm-ftr-tagline').value = appData.footerTagline;
+      document.getElementById('adm-ftr-address').value = appData.footerAddress;
+    }
+
+    function exitAdminToPublic() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('public-view').classList.remove('hidden');
+      renderPublicUI();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function refreshAdminMediaPreviews() {
+      document.getElementById('adm-prev-logo1').innerHTML = renderMediaBlock(appData.logo1, DEFAULT_MEDIA.logo1, 'Preview Logo 1');
+      document.getElementById('adm-prev-logo2').innerHTML = renderMediaBlock(appData.logo2, DEFAULT_MEDIA.logo2, 'Preview Logo 2');
+      document.getElementById('adm-prev-heroImg').innerHTML = renderMediaBlock(appData.heroImg, DEFAULT_MEDIA.heroVisual, 'Preview Hero');
+      document.getElementById('adm-prev-tentangImg').innerHTML = renderMediaBlock(appData.tentangImg, DEFAULT_MEDIA.tentangVisual, 'Preview Tentang');
+
+      document.getElementById('adm-url-logo1').value = appData.logo1.startsWith('data:') ? '' : appData.logo1;
+      document.getElementById('adm-url-logo2').value = appData.logo2.startsWith('data:') ? '' : appData.logo2;
+      document.getElementById('adm-url-heroImg').value = appData.heroImg.startsWith('data:') ? '' : appData.heroImg;
+      document.getElementById('adm-url-tentangImg').value = appData.tentangImg.startsWith('data:') ? '' : appData.tentangImg;
+    }
+
+    function handleImageFile(event, field) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSide = field.startsWith('logo') ? 280 : 880;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxSide || height > maxSide) {
+            if (width > height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const isPng = file.type === 'image/png' || file.type === 'image/webp';
+          appData[field] = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.84);
+          refreshAdminMediaPreviews();
+          showToast('Gambar diperbarui. Klik "Simpan Perubahan" untuk menerapkan.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyImageUrl(field, urlValue) {
+      appData[field] = urlValue.trim();
+      refreshAdminMediaPreviews();
+    }
+
+    function clearMediaField(field) {
+      appData[field] = '';
+      refreshAdminMediaPreviews();
+      showToast('Dikembalikan ke visual bawaan.');
+    }
+
+    // Dynamic Pillars Cards Editor
+    function renderAdminPillarsEditor() {
+      const wrap = document.getElementById('admin-pillars-editor');
+      wrap.innerHTML = (appData.pillars || []).map((p, idx) => `
+        <div class="p-4 rounded-2xl bg-[#F8F6F2] border border-[#141413]/12 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <input type="text" value="${escapeAttr(p.code)}" oninput="appData.pillars[${idx}].code=this.value"
+                placeholder="01" class="w-14 px-2.5 py-1 rounded-lg bg-white border border-[#141413]/15 text-xs font-bold text-center" />
+              <input type="text" value="${escapeAttr(p.category)}" oninput="appData.pillars[${idx}].category=this.value"
+                placeholder="Kategori" class="px-2.5 py-1 rounded-lg bg-white border border-[#141413]/15 text-xs font-semibold" />
+            </div>
+            <button type="button" onclick="removePilarCard(${idx})"
+              class="text-xs font-semibold text-rose-700 hover:underline cursor-pointer">Hapus</button>
+          </div>
+
+          <input type="text" value="${escapeAttr(p.title)}" oninput="appData.pillars[${idx}].title=this.value"
+            placeholder="Judul Pilar / Program" class="w-full px-3 py-2 rounded-xl bg-white border border-[#141413]/15 text-sm font-semibold" />
+
+          <textarea rows="2" oninput="appData.pillars[${idx}].desc=this.value"
+            placeholder="Deskripsi singkat..." class="w-full px-3 py-2 rounded-xl bg-white border border-[#141413]/15 text-xs">${escapeHtml(p.desc)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function addPilarCard() {
+      const nextNum = String((appData.pillars || []).length + 1).padStart(2, '0');
+      appData.pillars.push({
+        code: nextNum,
+        category: 'Program Kerja',
+        title: 'Program / Pilar Baru',
+        desc: 'Uraikan fokus kegiatan atau fungsi legislasi MPK di sini.'
+      });
+      renderAdminPillarsEditor();
+    }
+
+    function removePilarCard(idx) {
+      appData.pillars.splice(idx, 1);
+      renderAdminPillarsEditor();
+    }
+
+    // Dynamic Portals Cards Editor
+    function renderAdminPortalsEditor() {
+      const wrap = document.getElementById('admin-portals-editor');
+      wrap.innerHTML = (appData.portals || []).map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-[#F8F6F2] border border-[#141413]/12 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${escapeAttr(item.tag)}" oninput="appData.portals[${idx}].tag=this.value"
+              placeholder="Label Kategori" class="px-2.5 py-1 rounded-lg bg-white border border-[#141413]/15 text-xs font-semibold" />
+            <button type="button" onclick="removePortalCard(${idx})"
+              class="text-xs font-semibold text-rose-700 hover:underline cursor-pointer">Hapus</button>
+          </div>
+
+          <input type="text" value="${escapeAttr(item.title)}" oninput="appData.portals[${idx}].title=this.value"
+            placeholder="Nama Portal / Kanal" class="w-full px-3 py-2 rounded-xl bg-white border border-[#141413]/15 text-sm font-semibold" />
+
+          <textarea rows="2" oninput="appData.portals[${idx}].desc=this.value"
+            placeholder="Deskripsi portal..." class="w-full px-3 py-2 rounded-xl bg-white border border-[#141413]/15 text-xs">${escapeHtml(item.desc)}</textarea>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" value="${escapeAttr(item.ctaLabel)}" oninput="appData.portals[${idx}].ctaLabel=this.value"
+              placeholder="Teks Tombol" class="px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-xs font-medium" />
+            <input type="url" value="${escapeAttr(item.url)}" oninput="appData.portals[${idx}].url=this.value"
+              placeholder="https://... (kosongkan jika belum ada)" class="px-3 py-1.5 rounded-lg bg-white border border-[#141413]/15 text-xs" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addPortalCard() {
+      appData.portals.push({
+        tag: 'Kanal Informasi',
+        title: 'Tautan Baru MPK',
+        desc: 'Deskripsi singkat mengenai tautan atau publikasi resmi.',
+        ctaLabel: 'Buka Tautan',
+        url: ''
+      });
+      renderAdminPortalsEditor();
+    }
+
+    function removePortalCard(idx) {
+      appData.portals.splice(idx, 1);
+      renderAdminPortalsEditor();
+    }
+
+    // Admin Aspirations Management
+    function renderAdminAspirationsList() {
+      const list = appData.aspirations || [];
+      document.getElementById('admin-asp-total-badge').textContent = `${list.length} Entri`;
+      const container = document.getElementById('admin-aspirasi-list');
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[#66635C] py-4">Belum ada aspirasi masuk.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-[#F8F6F2] border border-[#141413]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-bold text-[#141413]">${escapeHtml(item.sender)}</span>
+              <span class="text-[#66635C]">(${escapeHtml(item.kelas)})</span>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-[#141413]/10 text-[11px] text-[#7A2E26] font-semibold">
+                ${escapeHtml(item.category)}
+              </span>
+              <span class="text-[11px] text-[#66635C]">${escapeHtml(item.date)}</span>
+            </div>
+            <p class="text-sm text-[#2C2B28]">${escapeHtml(item.message)}</p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <select onchange="updateAspirationStatus(${idx}, this.value)"
+              class="px-2.5 py-1.5 rounded-lg bg-white border border-[#141413]/20 text-xs font-semibold">
+              <option value="Menunggu" ${item.status === 'Menunggu' ? 'selected' : ''}>Menunggu</option>
+              <option value="Diproses" ${item.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+              <option value="Ditindaklanjuti" ${item.status === 'Ditindaklanjuti' ? 'selected' : ''}>Ditindaklanjuti</option>
+            </select>
+            <button type="button" onclick="deleteAspirationItem(${idx})"
+              class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-700 cursor-pointer">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateAspirationStatus(idx, newStatus) {
+      appData.aspirations[idx].status = newStatus;
+      saveDataToStorage();
+      showToast(`Status aspirasi diubah menjadi "${newStatus}".`);
+    }
+
+    function deleteAspirationItem(idx) {
+      appData.aspirations.splice(idx, 1);
+      saveDataToStorage();
+      renderAdminAspirationsList();
+      showToast('Entri aspirasi dihapus.');
+    }
+
+    // Save All Admin Fields
+    function saveAllAdminChanges() {
+      appData.heroPeriode = document.getElementById('adm-hero-periode').value.trim();
+      appData.heroKicker = document.getElementById('adm-hero-kicker').value.trim();
+      appData.heroMain = document.getElementById('adm-hero-main').value.trim();
+      appData.heroItalic = document.getElementById('adm-hero-italic').value.trim();
+      appData.heroLead = document.getElementById('adm-hero-lead').value.trim();
+      appData.heroCap = document.getElementById('adm-hero-cap').value.trim();
+      appData.heroSubcap = document.getElementById('adm-hero-subcap').value.trim();
+      appData.heroIg = document.getElementById('adm-hero-ig').value.trim();
+
+      appData.stat1Val = document.getElementById('adm-stat1-val').value.trim();
+      appData.stat1Lbl = document.getElementById('adm-stat1-lbl').value.trim();
+      appData.stat2Val = document.getElementById('adm-stat2-val').value.trim();
+      appData.stat2Lbl = document.getElementById('adm-stat2-lbl').value.trim();
+      appData.stat3Val = document.getElementById('adm-stat3-val').value.trim();
+      appData.stat3Lbl = document.getElementById('adm-stat3-lbl').value.trim();
+
+      appData.marqueeItems = document.getElementById('adm-marquee-items').value
+        .split('\n').map(line => line.trim()).filter(Boolean);
+
+      appData.tentangHeading = document.getElementById('adm-tentang-heading').value.trim();
+      appData.tentangCap = document.getElementById('adm-tentang-cap').value.trim();
+      appData.tentangBody = document.getElementById('adm-tentang-body').value.trim();
+      appData.tentangVisi = document.getElementById('adm-tentang-visi').value.trim();
+      appData.tentangKomitmen = document.getElementById('adm-tentang-komitmen').value.trim();
+
+      appData.footerSchool = document.getElementById('adm-ftr-school').value.trim();
+      appData.footerTagline = document.getElementById('adm-ftr-tagline').value.trim();
+      appData.footerAddress = document.getElementById('adm-ftr-address').value.trim();
+
+      saveDataToStorage();
+      renderPublicUI();
+      showToast('Semua perubahan konten berhasil disimpan.');
+    }
+
+    // Update Email & Password
+    function updateAdminEmail() {
+      const nextEmail = document.getElementById('adm-email-baru').value.trim();
+      if (!nextEmail || !nextEmail.includes('@')) {
+        showToast('Masukkan alamat email yang valid.');
+        return;
+      }
+      authConfig.email = nextEmail;
+      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(authConfig));
+      document.getElementById('admin-active-email-badge').textContent = nextEmail;
+      document.getElementById('adm-current-email-text').textContent = nextEmail;
+      document.getElementById('adm-email-baru').value = '';
+      showToast('Email login admin berhasil diperbarui.');
+    }
+
+    function updateAdminPassword() {
+      const currPass = document.getElementById('adm-pass-lama').value;
+      const nextPass = document.getElementById('adm-pass-baru').value;
+      const confPass = document.getElementById('adm-pass-konfirmasi').value;
+
+      if (currPass !== authConfig.password) {
+        showToast('Password saat ini tidak sesuai.');
+        return;
+      }
+      if (nextPass.length < 8) {
+        showToast('Password baru minimal 8 karakter.');
+        return;
+      }
+      if (nextPass !== confPass) {
+        showToast('Konfirmasi password baru tidak cocok.');
+        return;
+      }
+
+      authConfig.password = nextPass;
+      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(authConfig));
+      document.getElementById('adm-pass-lama').value = '';
+      document.getElementById('adm-pass-baru').value = '';
+      document.getElementById('adm-pass-konfirmasi').value = '';
+      showToast('Password admin berhasil diperbarui.');
+    }
+
+    // Export standalone HTML file with current data baked in
+    function exportStandaloneHtml() {
+      saveAllAdminChanges();
+      const bakedScript = `<script id="baked-mpk-state">window.__BAKED_MPK_DATA__ = ${JSON.stringify(appData)}; window.__BAKED_MPK_AUTH__ = ${JSON.stringify(authConfig)};<\/script>`;
+      let docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      docHtml = docHtml.replace('</body>', `${bakedScript}\n</body>`);
+
+      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mpk-sman17-bekasi.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File mpk-sman17-bekasi.html berhasil diunduh.');
+    }
+
+    // Apply baked data if exported
+    if (window.__BAKED_MPK_DATA__) {
+      appData = { ...DEFAULT_DATA, ...window.__BAKED_MPK_DATA__ };
+      saveDataToStorage();
+    }
+    if (window.__BAKED_MPK_AUTH__) {
+      authConfig = { ...DEFAULT_AUTH, ...window.__BAKED_MPK_AUTH__ };
+      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(authConfig));
+    }
+
+    // =========================================================================
+    // TOAST & ESCAPE HELPERS
+    // =========================================================================
+    function showToast(message) {
+      const toast = document.getElementById('editorial-toast');
+      document.getElementById('editorial-toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(val) {
+      return escapeHtml(val).replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
